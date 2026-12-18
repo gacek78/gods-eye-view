@@ -1,0 +1,36 @@
+/* Przełącznik języka. Pływa nad interfejsem, żeby nie ruszać układu oryginału. */
+.gev-lang-toggle {
+  position: fixed;
+  /* Nad przyciskiem POWER UP, żeby go nie zasłaniać. */
+  right: 16px;
+  bottom: 64px;
+  z-index: 2147483000;
+  min-width: 44px;
+  padding: 6px 12px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(220, 240, 255, 0.85);
+  background: rgba(8, 14, 22, 0.72);
+  border: 1px solid rgba(120, 190, 255, 0.35);
+  border-radius: 4px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.gev-lang-toggle:hover,
+.gev-lang-toggle:focus-visible {
+  color: rgba(255, 255, 255, 0.98);
+  border-color: rgba(120, 190, 255, 0.75);
+  background: rgba(12, 22, 34, 0.9);
+}
+
+.gev-lang-toggle:focus-visible {
+  outline: 2px solid rgba(120, 190, 255, 0.8);
+  outline-offset: 2px;
+}

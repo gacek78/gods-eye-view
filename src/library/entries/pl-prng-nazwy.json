@@ -1,0 +1,36 @@
+{
+  "id": "pl-prng-nazwy",
+  "kind": "tiles",
+  "family": "infrastructure",
+  "title": "Poland place names (GUGiK PRNG)",
+  "provider": "GUGiK",
+  "description": "Official names of towns and villages, and of rivers, lakes, hills and forests, from the State Register of Geographical Names.",
+  "icon": "⌖",
+  "maintainer": "github:gacek78",
+  "coverage": {
+    "countries": ["PL"],
+    "bbox": [14.12, 49, 24.15, 54.84]
+  },
+  "source": {
+    "format": "bbox",
+    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRNG/WMS/GeographicalNames?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=M1_UrzedoweNazwyMiejscowosci,O1_UrzedoweNazwyObiektowFizjograficznych&STYLES=&CRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=256&HEIGHT=256&FORMAT=image/png&TRANSPARENT=TRUE",
+    "fetch": "proxied",
+    "cacheSeconds": 86400,
+    "minZoom": 7,
+    "maxZoom": 18,
+    "bounded": true
+  },
+  "display": {
+    "opacity": 1
+  },
+  "licence": {
+    "name": "Polish open geodata (free reuse, Prawo geodezyjne art. 40a)",
+    "url": "https://www.geoportal.gov.pl/"
+  },
+  "attribution": {
+    "text": "PRNG © GUGiK / geoportal.gov.pl",
+    "url": "https://www.geoportal.gov.pl/"
+  },
+  "status": "community",
+  "reviewed": "2026-12-18"
+}

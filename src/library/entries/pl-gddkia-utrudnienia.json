@@ -1,0 +1,42 @@
+{
+  "id": "pl-gddkia-utrudnienia",
+  "kind": "tiles",
+  "family": "events",
+  "title": "Poland national road disruptions (GDDKiA)",
+  "provider": "GDDKiA via Geoportal",
+  "description": "Current roadworks, closures and incidents on national roads, from GDDKiA's national access point (KPD): clusters from afar, then each disruption's extent and a warning sign.",
+  "icon": "⚠",
+  "maintainer": "github:gacek78",
+  "coverage": {
+    "countries": ["PL"],
+    "bbox": [14.12, 49, 24.15, 54.84]
+  },
+  "source": {
+    "format": "bbox",
+    "url": "https://mapy.geoportal.gov.pl/wss/service/utrudnienia?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=utrudnienia_kpd&STYLES=&CRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=256&HEIGHT=256&FORMAT=image/png&TRANSPARENT=TRUE",
+    "fetch": "proxied",
+    "cacheSeconds": 300,
+    "minZoom": 5,
+    "maxZoom": 18,
+    "bounded": true
+  },
+  "display": {
+    "opacity": 1,
+    "legend": [
+      {
+        "label": "Disruption extent and sign",
+        "color": "#ffd400"
+      }
+    ]
+  },
+  "licence": {
+    "name": "Geoportal service: no fees, no access constraints",
+    "url": "https://www.geoportal.gov.pl/aktualnosci/nowa-usluga-utrudnienia-drogowe-gddkia-dostepna-w-serwisie-www-geoportal-gov-pl/"
+  },
+  "attribution": {
+    "text": "Road disruptions © GDDKiA (KPD) / GUGiK geoportal.gov.pl",
+    "url": "https://drogi.gddkia.gov.pl/"
+  },
+  "status": "community",
+  "reviewed": "2026-12-18"
+}

@@ -1843,6 +1843,23 @@ export const TRANSIT_FEED_REGISTRY = Object.freeze([
     defaultMode: 'bus',
   }),
   transitFeed({
+    id: 'ztm-gzm',
+    name: 'Silesia (GZM) buses and trams',
+    operator: 'Zarząd Transportu Metropolitalnego (ZTM), Metropolia GZM',
+    region: 'Katowice metropolitan area, Poland',
+    center: { lat: 50.3, lon: 18.93 },
+    loadRadiusKm: 40,
+    url: 'https://gtfsrt.transportgzm.pl:5443/gtfsrt/gzm/vehiclePositions',
+    license: 'CC BY',
+    licenseUrl:
+      'https://otwartedane.metropoliagzm.pl/dataset/rozklady-jazdy-i-lokalizacja-przystankow-gtfs-rt',
+    attribution: 'Metropolia GZM',
+    terms: {
+      note: 'The GZM open-data catalogue (otwartedane.metropoliagzm.pl) lists this dataset under Creative Commons Attribution. Keyless. No bearing, speed or route id (trip id only); heading comes from movement. 2026-12-18: 1,318 vehicles, all within 38 km of the centre.',
+    },
+    defaultMode: 'bus',
+  }),
+  transitFeed({
     id: 'emt-malaga',
     name: 'Málaga EMT',
     operator: 'Empresa Malagueña de Transportes (EMT)',

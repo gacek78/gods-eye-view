@@ -60,7 +60,9 @@
     "check:boundaries": "node scripts/check-import-directions.mjs && node scripts/check-package-boundaries.mjs",
     "qa:transit": "node scripts/qa-transit.mjs",
     "qa:data-library": "node scripts/qa-data-library.mjs",
-    "mcp": "node server/mcp/stdio.js"
+    "mcp": "node server/mcp/stdio.js",
+    "i18n:pl": "node scripts/i18n-extract.mjs",
+    "i18n:pl:check": "node scripts/i18n-extract.mjs --check"
   },
   "dependencies": {
     "@jtarrio/signals": "^0.10.0",

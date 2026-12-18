@@ -879,3 +879,31 @@ test('HSL Helsinki decodes JORE route ids into public line numbers', () => {
   assert.equal(transitRouteLabel(hsl, '4587BK'), '587BK');
   assert.equal(transitRouteLabel(hsl, '550'), '550');
 });
+
+test('Silesia (GZM) is CC BY, live, covers the metropolis and Libiąż, not Kraków', () => {
+  const feed = getTransitFeed('ztm-gzm');
+  assert.ok(feed, 'routable');
+  assert.ok(
+    publicTransitCatalog().some((f) => f.id === 'ztm-gzm'),
+    'offered to the browser',
+  );
+  assert.equal(feed.license, 'CC BY');
+  assert.match(feed.licenseUrl, /^https:\/\/otwartedane\.metropoliagzm\.pl\//);
+  assert.ok(feed.terms?.note, 'records the basis it ships on');
+  assert.equal(transitModeFor(feed, null), 'bus');
+  const ids = (lat, lon) => transitFeedsInRange(lat, lon).map((f) => f.id);
+  assert.ok(ids(50.2649, 19.0238).includes('ztm-gzm'), 'Katowice');
+  assert.ok(ids(50.2945, 18.6714).includes('ztm-gzm'), 'Gliwice');
+  assert.ok(ids(50.0929, 19.2985).includes('ztm-gzm'), 'Libiąż, the start view');
+  assert.ok(!ids(50.0614, 19.9366).includes('ztm-gzm'), 'Kraków');
+  const sources = readFileSync(
+    new URL('../../DATA_SOURCES.md', import.meta.url),
+    'utf8',
+  );
+  assert.ok(
+    sources
+      .split('\n')
+      .some((line) => line.startsWith('| **Silesia (GZM) buses and trams**')),
+    'has a DATA_SOURCES row',
+  );
+});

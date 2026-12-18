@@ -7,6 +7,7 @@ import {
   roadModesSimulate,
   ROAD_SOURCE_LABELS,
 } from './roadModes.js';
+import { createOsmOneWay } from './osmOneWay.js';
 import { phaseTiming } from '../../sources/phaseTiming.js';
 import { createFlowTileSource } from './flowSource.js';
 import { tileToBBox, tilesForBounds } from '../../data/tomtomTiles.js';
@@ -403,8 +404,9 @@ export function createTrafficSource({
     const publish = (roads, replace = false) => {
       if (!signal?.aborted) onTile?.(snapshot(roads, replace));
     };
+    const osmOneWay = createOsmOneWay();
     const composed = () =>
-      mode === 'tomtom' ? tomtom : [...tomtom, ...fill(osm)];
+      mode === 'tomtom' ? tomtom : [...osmOneWay(tomtom, osm), ...fill(osm)];
     const loadOsm = async () => {
       try {
         const response = await api.requestOsmRoads(box, {
